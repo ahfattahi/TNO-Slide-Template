@@ -1,0 +1,41 @@
+% Copy and adapt these frames when building a presentation.
+
+\begin{frame}{Key message}
+  \begin{keymessage}
+    \placeholder{Summarize the main point of this slide}
+  \end{keymessage}
+
+  \vspace{4mm}
+  \begin{itemize}
+    \item \placeholder{Supporting point}
+    \item \placeholder{Supporting point}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Two-column layout}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Topic one}
+        \placeholder{Add a short explanation}
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{exampleblock}{Topic two}
+        \placeholder{Add a related point or comparison}
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Table layout}
+  \small
+  \renewcommand{\arraystretch}{1.4}
+  \begin{tabularx}{\textwidth}{Y Y}
+    \tnohead \tnoth{Topic} & \tnoth{Description}\\
+    \placeholder{Topic} & \placeholder{Description}\\
+    \rowcolor{TNOgrey}
+    \placeholder{Topic} & \placeholder{Description}\\
+    \placeholder{Topic} & \placeholder{Description}\\
+    \bottomrule
+  \end{tabularx}
+\end{frame}

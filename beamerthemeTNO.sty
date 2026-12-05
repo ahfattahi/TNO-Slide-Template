@@ -1,0 +1,393 @@
+% =====================================================================
+%  beamerthemeTNO.sty  --  TNO-style Beamer theme
+%  Colours, fonts, logo and "ket" chevron taken from tnoreport.cls /
+%  tnopreamble.sty so slides match the TNO report house style.
+%
+%  Compile with XeLaTeX (or LuaLaTeX) + Biber.
+%  Under pdfLaTeX the theme still compiles, but falls back to
+%  standard sans-serif fonts instead of FS Me Pro / PP Object Sans.
+% =====================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{beamerthemeTNO}[2026/11/09 TNO Beamer theme]
+
+\mode<presentation>
+
+% ---------------------------------------------------------------------
+%  Packages
+% ---------------------------------------------------------------------
+\RequirePackage{iftex}
+\RequirePackage{etoolbox}
+\RequirePackage{graphicx}
+\RequirePackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc,shapes.geometric,decorations.pathreplacing}
+\RequirePackage[most]{tcolorbox}
+\RequirePackage{booktabs}
+\RequirePackage{tabularx}
+\RequirePackage{array}
+\RequirePackage{colortbl}
+\RequirePackage{multicol}
+\RequirePackage{appendixnumberbeamer}
+
+\graphicspath{{logos/}{Figs/}}
+
+% ---------------------------------------------------------------------
+%  Colours  (identical to tnoreport.cls / tnopreamble.sty)
+% ---------------------------------------------------------------------
+\definecolor{TNOblue}     {RGB}{ 18, 62,183}
+\definecolor{TNOdarkBlue} {RGB}{  0, 36,132}
+\definecolor{TNOlightBlue}{RGB}{ 51,105,255}
+\definecolor{TNOink}      {RGB}{  0,  3, 10}
+\definecolor{TNOgrey}     {RGB}{240,243,250}
+\definecolor{TNOorange}   {RGB}{245,113, 24}
+\definecolor{TNOwhite}    {RGB}{255,255,255}
+\colorlet{TNOmuted}{TNOink!55}
+
+% ---------------------------------------------------------------------
+%  Fonts  (FS Me Pro body, PP Object Sans headings)
+% ---------------------------------------------------------------------
+\newif\ifTNOfonts
+\ifboolexpr{bool{xetex} or bool{luatex}}{\TNOfontstrue}{\TNOfontsfalse}
+
+\ifTNOfonts
+  \RequirePackage{fontspec}
+  \defaultfontfeatures{Renderer=OpenType}
+  % NB: the font files in fonts/ have UPPER-CASE names and extensions.
+  % Overleaf runs on a case-sensitive file system, so keep these exact.
+  \setsansfont{FSMEPRO}[
+    Path           = fonts/FSMePro/,
+    Extension      = .OTF,
+    UprightFont    = *-LIGHT,
+    BoldFont       = *-BOLD,
+    ItalicFont     = *-LIGHT,
+    BoldItalicFont = *-BOLD,
+    ItalicFeatures     = {FakeSlant=0.12},
+    BoldItalicFeatures = {FakeSlant=0.12},
+    Ligatures      = Common]
+  \setmainfont{FSMEPRO}[
+    Path           = fonts/FSMePro/,
+    Extension      = .OTF,
+    UprightFont    = *-LIGHT,
+    BoldFont       = *-BOLD,
+    ItalicFont     = *-LIGHT,
+    BoldItalicFont = *-BOLD,
+    ItalicFeatures     = {FakeSlant=0.12},
+    BoldItalicFeatures = {FakeSlant=0.12},
+    Ligatures      = Common]
+  \newfontfamily\tnotitlefont{PPOBJECTSANS}[
+    Path = fonts/PPObjectSans/, Extension = .OTF, UprightFont = *-HEAVY]
+  \newfontfamily\tnoheadfont{PPOBJECTSANS}[
+    Path = fonts/PPObjectSans/, Extension = .OTF, UprightFont = *-BOLD]
+  \newfontfamily\tnoregularfont{FSMEPRO}[
+    Path = fonts/FSMePro/, Extension = .OTF, UprightFont = *-REGULAR]
+\else
+  \PackageWarningNoLine{beamerthemeTNO}{%
+    Not compiling with XeLaTeX/LuaLaTeX: TNO fonts disabled.\MessageBreak
+    On Overleaf: Menu > Settings > Compiler > XeLaTeX}
+  \newcommand\tnotitlefont{\bfseries}
+  \newcommand\tnoheadfont{\bfseries}
+  \newcommand\tnoregularfont{}
+\fi
+
+\usefonttheme{professionalfonts}
+
+% ---------------------------------------------------------------------
+%  Extra metadata (mirrors \setupdocument keys of tnoreport.cls)
+% ---------------------------------------------------------------------
+\def\tno@reportnumber{}
+\def\tno@businessunit{}
+\def\tno@classification{}
+\def\tno@event{}
+\def\tno@titleimage{}
+\newcommand\reportnumber[1]{\def\tno@reportnumber{#1}}
+\newcommand\businessunit[1]{\def\tno@businessunit{#1}}
+\newcommand\classification[1]{\def\tno@classification{#1}}
+\newcommand\event[1]{\def\tno@event{#1}}
+\newcommand\titleimage[1]{\def\tno@titleimage{#1}}
+
+% ---------------------------------------------------------------------
+%  Beamer colours
+% ---------------------------------------------------------------------
+\setbeamercolor{normal text}      {fg=TNOink, bg=white}
+\setbeamercolor{structure}        {fg=TNOblue}
+\setbeamercolor{alerted text}     {fg=TNOorange}
+\setbeamercolor{example text}     {fg=TNOdarkBlue}
+\setbeamercolor{frametitle}       {fg=TNOblue}
+\setbeamercolor{framesubtitle}    {fg=TNOmuted}
+\setbeamercolor{title}            {fg=white}
+\setbeamercolor{subtitle}         {fg=white}
+\setbeamercolor{item}             {fg=TNOblue}
+\setbeamercolor{subitem}          {fg=TNOorange}
+\setbeamercolor{enumerate item}   {fg=white, bg=TNOblue}
+\setbeamercolor{footline}         {fg=TNOmuted}
+\setbeamercolor{caption name}     {fg=TNOblue}
+\setbeamercolor{bibliography entry author}{fg=TNOink}
+\setbeamercolor{bibliography entry title} {fg=TNOink}
+\setbeamercolor{bibliography entry location}{fg=TNOmuted}
+\setbeamercolor{bibliography entry note}  {fg=TNOmuted}
+\setbeamercolor{section in toc}   {fg=TNOink}
+\setbeamercolor{block title}          {fg=white, bg=TNOblue}
+\setbeamercolor{block body}           {fg=TNOink, bg=TNOgrey}
+\setbeamercolor{block title alerted}  {fg=white, bg=TNOorange}
+\setbeamercolor{block body alerted}   {fg=TNOink, bg=TNOorange!8}
+\setbeamercolor{block title example}  {fg=white, bg=TNOdarkBlue}
+\setbeamercolor{block body example}   {fg=TNOink, bg=TNOgrey}
+
+% ---------------------------------------------------------------------
+%  Fonts per element
+% ---------------------------------------------------------------------
+\setbeamerfont{frametitle}    {size=\Large}
+\setbeamerfont{framesubtitle} {size=\small}
+\setbeamerfont{block title}   {size=\normalsize, series=\bfseries}
+\setbeamerfont{footline}      {size=\tiny}
+\setbeamerfont{caption}       {size=\footnotesize}
+\setbeamerfont{itemize/enumerate subbody}{size=\small}
+\setbeamerfont{bibliography item}{size=\scriptsize}
+
+% ---------------------------------------------------------------------
+%  General templates
+% ---------------------------------------------------------------------
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{caption}[numbered]
+\setbeamertemplate{blocks}[rounded][shadow=false]
+\setbeamersize{text margin left=10mm, text margin right=10mm}
+
+% Bullets: the TNO "ket" chevron
+\setbeamertemplate{itemize item}{%
+  \raisebox{0.05ex}{\includegraphics[height=0.72em]{tnobracket_blue}}}
+\setbeamertemplate{itemize subitem}{%
+  \textcolor{TNOorange}{\rule[0.25ex]{0.4em}{0.4em}}}
+\setbeamertemplate{itemize subsubitem}{\textcolor{TNOmuted}{--}}
+\setbeamertemplate{enumerate items}[square]
+
+% Compact numbered table of contents
+\setbeamertemplate{section in toc}{%
+  \leavevmode\hbox to 2.2em{\color{TNOblue}\tnoheadfont
+    \ifnum\inserttocsectionnumber<10 0\fi\inserttocsectionnumber\hfil}%
+  \parbox[t]{\dimexpr\linewidth-2.2em\relax}{\raggedright\inserttocsection}\par}
+\setbeamertemplate{subsection in toc}{}
+
+% Bibliography item labels
+\setbeamertemplate{bibliography item}{\insertbiblabel}
+
+% ---------------------------------------------------------------------
+%  Frame title: chevron + PP Object Sans
+% ---------------------------------------------------------------------
+\setbeamertemplate{frametitle}{%
+  \vskip 3.5mm
+  \hbox{%
+    \raisebox{-0.05em}{\usebeamerfont{frametitle}\includegraphics[height=0.95em]{tnobracket_blue}}%
+    \hspace{0.45em}%
+    \parbox[t]{\dimexpr\textwidth-1.4em\relax}{%
+      \leavevmode\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000
+      {\usebeamercolor[fg]{frametitle}\usebeamerfont{frametitle}%
+       \tnoheadfont\insertframetitle\par}%
+      \ifx\insertframesubtitle\@empty\else
+        \vskip 0.5mm
+        {\usebeamercolor[fg]{framesubtitle}\usebeamerfont{framesubtitle}%
+         \insertframesubtitle\par}%
+      \fi}}%
+  \vskip 1mm
+}
+
+% ---------------------------------------------------------------------
+%  Footline:  short title | section | logo  page
+% ---------------------------------------------------------------------
+\setbeamertemplate{footline}{%
+  \usebeamerfont{footline}\usebeamercolor[fg]{footline}%
+  \leavevmode
+  \hbox to \paperwidth{%
+    \hspace*{10mm}%
+    \parbox[b]{0.36\paperwidth}{\raggedright\insertshorttitle
+      \ifx\tno@reportnumber\@empty\else\ \textbar\ \tno@reportnumber\fi}%
+    \hfill
+    \parbox[b]{0.30\paperwidth}{\centering
+      \insertsectionhead}%
+    \hfill
+    \parbox[b]{0.20\paperwidth}{\raggedleft
+      \raisebox{-0.15ex}{\includegraphics[height=1.6ex]{tno-logo2023-blue}}%
+      \hspace{1.2em}%
+      {\color{TNOblue}\bfseries\insertframenumber}%
+      \,/\,\inserttotalframenumber}%
+    \hspace*{10mm}}%
+  \vskip 4mm
+}
+
+% ---------------------------------------------------------------------
+%  Title page  (full TNO-blue, white logo + large white chevron)
+%    Optional right-hand image:  \titleimage{Figs/xxx.png}
+% ---------------------------------------------------------------------
+\setbeamertemplate{title page}{%
+  \begin{tikzpicture}[remember picture, overlay]
+    \fill[TNOblue] (current page.south west) rectangle (current page.north east);
+    \ifx\tno@titleimage\@empty
+      % large decorative chevron on the right
+      \node[anchor=east, inner sep=0, opacity=0.18]
+        at ([xshift=-6mm]current page.east)
+        {\includegraphics[height=0.92\paperheight]{tnobracket_white}};
+    \else
+      % picture on the right 40 %
+      \begin{scope}
+        \clip ([xshift=-0.40\paperwidth]current page.north east)
+              rectangle (current page.south east);
+        \node[anchor=center, inner sep=0]
+          at ([xshift=-0.20\paperwidth]current page.east)
+          {\includegraphics[height=\paperheight]{\tno@titleimage}};
+      \end{scope}
+      \node[anchor=center, inner sep=0]
+        at ([xshift=-0.40\paperwidth]current page.east)
+        {\includegraphics[height=0.42\paperheight]{tnobracket_white}};
+    \fi
+    % logo
+    \node[anchor=north west, inner sep=0]
+      at ([xshift=10mm, yshift=-9mm]current page.north west)
+      {\includegraphics[height=6mm]{tno-logo2023-white}};
+    % text block (top-anchored below the logo)
+    \node[anchor=north west, inner sep=0, text width=0.52\paperwidth, align=left]
+      at ([xshift=10mm, yshift=-24mm]current page.north west) {%
+      {\usebeamercolor[fg]{title}\tnotitlefont\fontsize{23}{27}\selectfont
+        \hyphenpenalty=10000\exhyphenpenalty=10000\inserttitle\par}%
+      \ifx\insertsubtitle\@empty\else
+        \vskip 3mm
+        {\color{white}\large\insertsubtitle\par}%
+      \fi
+      \vskip 7mm
+      {\color{white}\small\bfseries\insertauthor\par}%
+      \vskip 1mm
+      {\color{white!85!TNOblue}\footnotesize\insertinstitute\par}%
+    };
+    % bottom meta line
+    \node[anchor=south west, inner sep=0, text width=0.52\paperwidth, align=left]
+      at ([xshift=10mm, yshift=7mm]current page.south west) {%
+      \color{white!80!TNOblue}\scriptsize
+      \ifx\tno@event\@empty\else\tno@event\ \textbar\ \fi
+      \insertdate
+      \ifx\tno@reportnumber\@empty\else\ \textbar\ \tno@reportnumber\fi
+      \ifx\tno@classification\@empty\else\ \textbar\ \tno@classification\fi
+    };
+  \end{tikzpicture}%
+}
+
+\newcommand\tnotitleframe{%
+  {\setbeamertemplate{footline}{}%
+   \begin{frame}[plain,noframenumbering]\titlepage\end{frame}}%
+}
+
+% ---------------------------------------------------------------------
+%  Section divider (one per report chapter)
+% ---------------------------------------------------------------------
+\newif\iftnosectionpages \tnosectionpagestrue
+\newcommand\tnosectionframe{%
+  {\setbeamertemplate{footline}{}%
+   \begin{frame}[plain,noframenumbering]
+    \begin{tikzpicture}[remember picture, overlay]
+      \fill[TNOblue] (current page.south west) rectangle (current page.north east);
+      \node[anchor=east, inner sep=0]
+        at ([xshift=-14mm]current page.east)
+        {\includegraphics[height=0.55\paperheight]{tnobracket_white}};
+      \node[anchor=north west, inner sep=0]
+        at ([xshift=10mm, yshift=-9mm]current page.north west)
+        {\includegraphics[height=5mm]{tno-logo2023-white}};
+      \node[anchor=south west, inner sep=0, text=white!60!TNOblue]
+        at ([xshift=10mm, yshift=6mm]current page.west)
+        {\tnotitlefont\fontsize{54}{54}\selectfont
+         \ifnum\insertsectionnumber<10 0\fi\insertsectionnumber};
+      \node[anchor=north west, inner sep=0, text width=0.62\paperwidth,
+            align=left, text=white]
+        at ([xshift=10mm, yshift=2mm]current page.west)
+        {\tnotitlefont\fontsize{22}{26}\selectfont\insertsectionhead};
+    \end{tikzpicture}
+   \end{frame}}%
+}
+\AtBeginSection[]{\iftnosectionpages\tnosectionframe\fi}
+
+% Un-numbered divider, e.g. \tnodividerframe{Backup slides}
+\newcommand\tnodividerframe[1]{%
+  {\setbeamertemplate{footline}{}%
+   \begin{frame}[plain,noframenumbering]
+    \begin{tikzpicture}[remember picture, overlay]
+      \fill[TNOblue] (current page.south west) rectangle (current page.north east);
+      \node[anchor=east, inner sep=0]
+        at ([xshift=-14mm]current page.east)
+        {\includegraphics[height=0.55\paperheight]{tnobracket_white}};
+      \node[anchor=north west, inner sep=0]
+        at ([xshift=10mm, yshift=-9mm]current page.north west)
+        {\includegraphics[height=5mm]{tno-logo2023-white}};
+      \node[anchor=west, inner sep=0, text width=0.62\paperwidth,
+            align=left, text=white]
+        at ([xshift=10mm]current page.west)
+        {\tnotitlefont\fontsize{26}{30}\selectfont #1};
+    \end{tikzpicture}
+   \end{frame}}%
+}
+
+% ---------------------------------------------------------------------
+%  Closing / contact slide
+% ---------------------------------------------------------------------
+\newcommand\tnoclosingframe[2][Thank you]{%
+  {\setbeamertemplate{footline}{}%
+   \begin{frame}[plain,noframenumbering]
+    \begin{tikzpicture}[remember picture, overlay]
+      \fill[TNOblue] (current page.south west) rectangle (current page.north east);
+      \node[anchor=east, inner sep=0, opacity=0.18]
+        at ([xshift=-6mm]current page.east)
+        {\includegraphics[height=0.92\paperheight]{tnobracket_white}};
+      \node[anchor=north west, inner sep=0]
+        at ([xshift=10mm, yshift=-9mm]current page.north west)
+        {\includegraphics[height=6mm]{tno-logo2023-white}};
+      \node[anchor=west, inner sep=0, text width=0.6\paperwidth,
+            align=left, text=white]
+        at ([xshift=10mm, yshift=4mm]current page.west)
+        {{\tnotitlefont\fontsize{30}{34}\selectfont #1\par}
+         \vskip 6mm {\small #2\par}};
+    \end{tikzpicture}
+   \end{frame}}%
+}
+
+% ---------------------------------------------------------------------
+%  Content helpers
+% ---------------------------------------------------------------------
+% Key message box (orange accent)
+\newtcolorbox{keymessage}[1][Key message]{%
+  enhanced, breakable=false,
+  colback=TNOorange!7, colframe=TNOorange, boxrule=0pt,
+  leftrule=1.2mm, arc=0pt, outer arc=0pt,
+  left=3mm, right=3mm, top=1.5mm, bottom=1.5mm,
+  fontupper=\small\raggedright,
+  title={#1}, coltitle=TNOorange, colbacktitle=TNOorange!7,
+  fonttitle=\bfseries\small, attach title to upper={\ \ }}
+
+% Definition / quotation box (blue accent)
+\newtcolorbox{tnodefinition}[1][Definition]{%
+  enhanced, colback=TNOgrey, colframe=TNOblue, boxrule=0pt,
+  leftrule=1.2mm, arc=0pt, outer arc=0pt,
+  left=3mm, right=3mm, top=1.5mm, bottom=1.5mm,
+  fontupper=\small\itshape\raggedright,
+  title={#1}, coltitle=TNOblue, colbacktitle=TNOgrey,
+  fonttitle=\bfseries\small\upshape, attach title to upper={\par}}
+
+% Compact card (used for 2/3/4-column comparisons)
+\newcounter{tnocardgroup}
+\AtBeginEnvironment{columns}{\stepcounter{tnocardgroup}}
+\newtcolorbox{tnocard}[2][TNOblue]{%
+  enhanced, colback=TNOgrey, colframe=#1, boxrule=0pt,
+  toprule=1mm, arc=0pt, outer arc=0pt, equal height group=tnocards\the\c@tnocardgroup,  % cards in one columns env share a height
+  left=2mm, right=2mm, top=1.5mm, bottom=1.5mm,
+  fontupper=\footnotesize\raggedright,
+  title={#2}, coltitle=#1, colbacktitle=TNOgrey,
+  fonttitle={\bfseries\small\raggedright\hyphenpenalty=10000\relax}, attach title to upper={\par\vskip 1mm}}
+
+% Small grey source line at the bottom of a frame
+\newcommand\source[1]{%
+  \vfill{\usebeamercolor[fg]{footline}\scriptsize Source: #1\par}}
+
+% Table helpers: blue header row
+\newcommand\tnohead{\rowcolor{TNOblue}}
+\newcommand\tnoth[1]{\textcolor{white}{\bfseries #1}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+% Placeholder text for slides still to be written
+\newcommand\placeholder[1]{\textcolor{TNOorange}{\bfseries [TODO: #1]}}
+
+\mode<all>
+\endinput

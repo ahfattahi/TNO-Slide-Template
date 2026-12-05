@@ -1,0 +1,34 @@
+% Compile with LuaLaTeX or XeLaTeX for the TNO fonts.
+\documentclass[aspectratio=169,11pt]{beamer}
+
+\usetheme{TNO}
+
+\title[Presentation title]{Presentation title}
+\subtitle{Optional subtitle}
+\author{Presenter name}
+\institute{TNO \textbar\ Department or unit}
+\date{\today}
+% Optional title-slide details:
+% \event{Event name}
+% \reportnumber{Report number}
+% \classification{Classification}
+% \titleimage{Figs/title-image.jpg}
+
+\begin{document}
+
+\tnotitleframe
+
+\section{Overview}
+\begin{frame}{Overview}
+  \begin{itemize}
+    \item \placeholder{Main topic}
+    \item \placeholder{Key point}
+    \item \placeholder{Takeaway}
+  \end{itemize}
+\end{frame}
+
+\input{slides/01_content_examples}
+
+\tnoclosingframe[Thank you]{Questions and discussion}
+
+\end{document}
