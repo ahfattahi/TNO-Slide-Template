@@ -1,34 +1,28 @@
-% Compile with LuaLaTeX or XeLaTeX for the TNO fonts.
+% Test presentation - try editing anything here and save to see the PDF update.
 \documentclass[aspectratio=169,11pt]{beamer}
 
 \usetheme{TNO}
 
-\title[Presentation title]{Presentation title}
-\subtitle{Optional subtitle}
-\author{Presenter name}
-\institute{TNO \textbar\ Department or unit}
+\title[Test presentation]{Test presentation}
+\subtitle{Trying out the TNO slide template}
+\author{Your Name}
+\institute{TNO \textbar\ Energy Transition Studies}
 \date{\today}
-% Optional title-slide details:
-% \event{Event name}
-% \reportnumber{Report number}
-% \classification{Classification}
-% \titleimage{Figs/title-image.jpg}
+\event{Internal test}
 
 \begin{document}
 
 \tnotitleframe
 
-\section{Overview}
-\begin{frame}{Overview}
-  \begin{itemize}
-    \item \placeholder{Main topic}
-    \item \placeholder{Key point}
-    \item \placeholder{Takeaway}
-  \end{itemize}
-\end{frame}
+\section{Introduction}
+\input{slides/01_introduction}
 
-\input{slides/01_content_examples}
+\section{Results}
+\input{slides/02_results}
 
-\tnoclosingframe[Thank you]{Questions and discussion}
+\tnodividerframe{Backup slides}
+\input{slides/03_backup}
+
+\tnoclosingframe[Thank you]{Your Name \\ your.name@tno.nl}
 
 \end{document}

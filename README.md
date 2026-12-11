@@ -28,3 +28,11 @@ also build manually with `lualatex main.tex` in the terminal.
 
 Keep the `beamerthemeTNO.sty`, `fonts`, and `logos` files together with the
 presentation when moving or uploading the project.
+
+## PowerPoint version
+
+`build_pptx.py` creates an editable `main.pptx` with the same slides, using
+native PowerPoint text boxes, shapes and tables in the TNO style. It needs
+Python with `python-pptx` and `pymupdf`, plus the TNO fonts installed in
+Windows. Run `python build_pptx.py`. The slide content is defined in the
+`build()` function, so change it there if you edit the LaTeX slides.
